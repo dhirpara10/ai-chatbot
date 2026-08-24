@@ -1,0 +1,6 @@
+# Never bake these into the image.
+**/node_modules
+**/.env
+**/.env.local
+.git
+STRATEGY.pdf
