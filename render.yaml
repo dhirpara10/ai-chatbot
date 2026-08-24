@@ -1,0 +1,39 @@
+# Render Blueprint — one service that runs the backend AND serves the widget.
+# Deploy: push this repo to GitHub, then in Render → "New +" → "Blueprint",
+# point it at the repo, and fill in the secret values when prompted.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: ai-chatbot-service
+    runtime: node
+    rootDir: backend        # install & run inside /backend
+    plan: free              # free sleeps after inactivity — see DEPLOY.md for always-on
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true        # redeploy on every push to the connected branch
+    envVars:
+      # sync:false → Render prompts for these once, stored encrypted in the
+      # dashboard. They are NEVER read from the repo, so no secret is committed.
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_NUMBER
+        sync: false
+      - key: MY_WHATSAPP_NUMBER
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Optional branding (default to Acme if unset)
+      - key: WIDGET_NAME
+        sync: false
+      - key: WIDGET_ACCENT
+        sync: false
+      - key: WIDGET_GREETING
+        sync: false
+      # PORT is provided by Render automatically — do NOT set it here.

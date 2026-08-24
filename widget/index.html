@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acme Hair Studio</title>
+    <style>
+      /* This is a SAMPLE customer website — it has nothing to do with the widget.
+         It just proves the widget drops onto any page via one <script> tag. */
+      body { font-family: Georgia, serif; margin: 0; color: #222; line-height: 1.6; }
+      header { background: #1a1a2e; color: #fff; padding: 48px 24px; text-align: center; }
+      header h1 { margin: 0 0 8px; font-size: 2rem; }
+      header p { margin: 0; opacity: 0.8; }
+      main { max-width: 720px; margin: 0 auto; padding: 32px 24px 120px; }
+      h2 { color: #0b74de; }
+      .card { border: 1px solid #eee; border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Acme Hair Studio</h1>
+      <p>123 Main Street · Mon–Sat 9am–6pm</p>
+    </header>
+
+    <main>
+      <h2>Welcome</h2>
+      <p>
+        This is a plain demo website with no chat code of its own. The chat bubble
+        in the bottom-right corner was added by a <strong>single script tag</strong>
+        (see the bottom of this file's HTML). Try it — ask about hours, prices, or
+        book an appointment.
+      </p>
+
+      <div class="card"><strong>Haircuts</strong> — $40. Walk in or call ahead.</div>
+      <div class="card"><strong>Coloring</strong> — from $80.</div>
+      <div class="card"><strong>Styling</strong> — book in-studio.</div>
+
+      <h2>Resize me</h2>
+      <p>
+        Make the window narrow (or open on a phone) and the chat panel becomes
+        full-screen. On desktop it's a tidy corner panel. Same one line of code.
+      </p>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- THE ONLY LINE A BUSINESS ADDS TO ITS SITE. That's it.              -->
+    <!-- Name, colour, greeting and Supabase config are pulled from the     -->
+    <!-- backend automatically — nothing to fill in here.                   -->
+    <!-- ================================================================== -->
+    <script src="/widget/widget.js"></script>
+  </body>
+</html>
