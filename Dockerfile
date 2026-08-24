@@ -1,6 +1,6 @@
 # Build from the REPO ROOT so both /backend and /widget are in the image
 # (the server serves the widget from ../widget).
-FROM node:20-slim
+FROM node:22-slim
 
 WORKDIR /app
 
